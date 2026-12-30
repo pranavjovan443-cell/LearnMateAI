@@ -1,0 +1,157 @@
+"""Curated Placement Preparation curriculum, DSA roadmap, interview tracks, and coding problem catalog."""
+
+from typing import Any, Dict, List
+
+PLACEMENT_TRACKS: List[Dict[str, Any]] = [
+    {"id": "dsa", "title": "DSA & Problem Solving", "category": "Core Engineering", "questions_count": 6, "description": "Arrays, Hashing, Trees, Graphs, DP & Complexity"},
+    {"id": "sql", "title": "SQL & Query Optimization", "category": "Data & Backend", "questions_count": 5, "description": "Joins, Window Functions, CTEs, Indexing, ACID"},
+    {"id": "oop", "title": "Object-Oriented Programming", "category": "Software Design", "questions_count": 5, "description": "SOLID, Polymorphism, Abstraction, Design Patterns"},
+    {"id": "os", "title": "Operating Systems", "category": "CS Fundamentals", "questions_count": 5, "description": "Processes, Threads, Scheduling, Deadlocks, Paging"},
+    {"id": "dbms", "title": "Database Management (DBMS)", "category": "CS Fundamentals", "questions_count": 5, "description": "Normalization, B+ Trees, Concurrency, MVCC"},
+    {"id": "cn", "title": "Computer Networks", "category": "CS Fundamentals", "questions_count": 5, "description": "TCP/IP, HTTP/3, DNS, TLS Handshake, Congestion"},
+    {"id": "hr", "title": "HR & Behavioral Interviews", "category": "Communication", "questions_count": 5, "description": "STAR method, leadership, conflict, ownership"},
+    {"id": "resume", "title": "Resume-Based Mock Interview", "category": "Personalized", "questions_count": 5, "description": "Deep-dive questions generated from your saved resume text"},
+]
+
+DSA_ROADMAP: List[Dict[str, Any]] = [
+    {"phase": 1, "title": "Foundations & Complexity", "topics": ["Big-O Analysis", "Arrays & Strings", "Hashing & Maps", "Two Pointers"], "est_hours": 12},
+    {"phase": 2, "title": "Linear Structures", "topics": ["Sliding Window", "Stack & Monotonic Stack", "Queue & Deque", "Linked Lists"], "est_hours": 14},
+    {"phase": 3, "title": "Search, Sort & Recursion", "topics": ["Binary Search on Answer", "Merge/Quick Sort", "Recursion & Backtracking", "Bit Manipulation"], "est_hours": 16},
+    {"phase": 4, "title": "Trees & Priority Queues", "topics": ["Binary Trees & Traversals", "BST Validation", "Heaps / Top-K", "Tries"], "est_hours": 18},
+    {"phase": 5, "title": "Graphs & Shortest Paths", "topics": ["BFS / DFS", "Topological Sort", "Union-Find (DSU)", "Dijkstra & MST"], "est_hours": 20},
+    {"phase": 6, "title": "Dynamic Programming & Greedy", "topics": ["1D & 2D DP", "Knapsack & Subsequences", "Greedy Intervals", "Segment Trees (Bonus)"], "est_hours": 24},
+]
+
+INTERVIEW_QUESTION_BANK: Dict[str, List[Dict[str, str]]] = {
+    "dsa": [
+        {"q": "How would you find two numbers in an unsorted array that sum to a target in O(n) time? Explain edge cases.", "keywords": "hash map complement O(n) space duplicates"},
+        {"q": "Compare Merge Sort vs Quick Sort in terms of worst-case time, stability, and memory usage.", "keywords": "O(n log n) O(n^2) stable pivot recursion space"},
+        {"q": "When would you choose BFS over DFS on a graph? Give a concrete real-world example.", "keywords": "shortest path unweighted queue level order cycle stack"},
+        {"q": "Explain the difference between memoization (top-down DP) and tabulation (bottom-up DP).", "keywords": "subproblem cache recursion stack iterative optimal substructure"},
+        {"q": "How do you detect a cycle in a singly linked list in O(1) extra space?", "keywords": "floyd slow fast pointer tortoise hare"},
+    ],
+    "sql": [
+        {"q": "What is the difference between WHERE and HAVING clauses in SQL? Show the logical execution order.", "keywords": "group by aggregate row filter from where having select"},
+        {"q": "Explain the difference between INNER JOIN, LEFT JOIN, and FULL OUTER JOIN.", "keywords": "matching null rows preserve table"},
+        {"q": "How do ROW_NUMBER(), RANK(), and DENSE_RANK() differ when there are ties?", "keywords": "window partition ties gap skip"},
+        {"q": "What is a covering index, and when can an index actually hurt write performance?", "keywords": "b-tree write overhead insert update selectivity lookup"},
+        {"q": "Explain ACID properties with a bank transfer example.", "keywords": "atomicity consistency isolation durability rollback commit"},
+    ],
+    "oop": [
+        {"q": "Explain the four pillars of OOP with one real-world software example each.", "keywords": "encapsulation abstraction inheritance polymorphism"},
+        {"q": "What is the difference between composition and inheritance? Why do engineers often prefer composition?", "keywords": "has-a is-a coupling flexibility fragile base"},
+        {"q": "Explain the Liskov Substitution Principle and Dependency Inversion Principle (from SOLID).", "keywords": "subtype contract interface abstraction decouple"},
+        {"q": "Compare abstract classes and interfaces in modern OOP languages.", "keywords": "multiple inheritance state constructor contract"},
+        {"q": "What is the Singleton pattern, and what pitfalls arise in multithreaded code?", "keywords": "thread safe lock double checked global state testing"},
+    ],
+    "os": [
+        {"q": "Explain the difference between a Process and a Thread, including memory isolation and context switching cost.", "keywords": "address space heap stack overhead ipc crash"},
+        {"q": "What are the four Coffman conditions required for a deadlock? How can we prevent or break one?", "keywords": "mutual exclusion hold wait no preemption circular ordering"},
+        {"q": "How does virtual memory paging work, and what is the role of the TLB?", "keywords": "page table fault cache hit miss physical virtual"},
+        {"q": "Compare Round Robin, Shortest Job First, and Priority Scheduling.", "keywords": "preemptive quantum starvation turnaround response"},
+        {"q": "What is a race condition, and how do mutexes differ from semaphores?", "keywords": "critical section atomic lock ownership signaling count"},
+    ],
+    "dbms": [
+        {"q": "Walk through 1NF, 2NF, 3NF, and BCNF with a short example of removing redundancy.", "keywords": "atomic partial transitive functional dependency superkey"},
+        {"q": "Why do relational databases use B+ Trees instead of Hash Indexes for range queries?", "keywords": "sorted leaf linked list range scan equality"},
+        {"q": "Explain dirty reads, non-repeatable reads, and phantom reads with isolation levels.", "keywords": "read committed repeatable serializable lock snapshot"},
+        {"q": "What is MVCC (Multi-Version Concurrency Control) and why does PostgreSQL rely on it?", "keywords": "readers block writers snapshot tuple version vacuum"},
+        {"q": "Compare horizontal sharding vs read replicas for scaling a high-traffic database.", "keywords": "partition key write scale read scale consistency"},
+    ],
+    "cn": [
+        {"q": "Walk through the TCP 3-way handshake and explain why a 4-way teardown is needed.", "keywords": "syn syn-ack ack fin half-close full duplex"},
+        {"q": "What happens step-by-step from typing a URL in a browser until the page renders?", "keywords": "dns cache tcp tls http request parse render"},
+        {"q": "Compare TCP and UDP. Give two production use cases for each.", "keywords": "reliable ordered congestion streaming gaming dns"},
+        {"q": "How does TLS 1.3 establish an encrypted channel securely and faster than TLS 1.2?", "keywords": "certificate asymmetric key exchange symmetric round trip"},
+        {"q": "Compare HTTP/1.1, HTTP/2, and HTTP/3 (QUIC).", "keywords": "multiplexing head of line blocking udp header compression"},
+    ],
+    "hr": [
+        {"q": "Tell me about a technically challenging bug or project where you owned the outcome end-to-end (use STAR).", "keywords": "situation task action result metric learned"},
+        {"q": "Describe a disagreement with a teammate and how you reached a constructive resolution.", "keywords": "listen trade-off data compromise outcome"},
+        {"q": "Tell me about a time you missed a deadline or made a mistake. What changed in your workflow afterward?", "keywords": "accountability communicate root cause prevent"},
+        {"q": "Why do you want to join our engineering team, and what kind of problems excite you most?", "keywords": "impact product scale learn culture"},
+        {"q": "Where do you want to grow technically over the next 12 months?", "keywords": "system design ownership mentorship depth"},
+    ],
+}
+
+SEED_CODING_PROBLEMS: List[Dict[str, Any]] = [
+    {
+        "title": "Two Sum Problem",
+        "subject_name": "Data Structures & Algorithms",
+        "difficulty": "Easy",
+        "language": "python",
+        "statement": "Read a JSON/space-separated list of integers on line 1 and target integer on line 2, or implement `two_sum(nums, target)` returning the two indices that sum to `target`.",
+        "input_format": "Line 1: 2 7 11 15\nLine 2: 9",
+        "output_format": "0 1",
+        "sample_input": "2 7 11 15\n9",
+        "sample_output": "0 1",
+        "test_cases": [
+            {"input": "2 7 11 15\n9", "expected_output": "0 1"},
+            {"input": "3 2 4\n6", "expected_output": "1 2"},
+        ],
+        "starter_code": "import sys\n\ndef two_sum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        diff = target - num\n        if diff in seen:\n            return [seen[diff], i]\n        seen[num] = i\n    return []\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().strip().splitlines()\n    if len(lines) >= 2:\n        nums = list(map(int, lines[0].split()))\n        target = int(lines[1])\n        ans = two_sum(nums, target)\n        print(' '.join(map(str, ans)))\n    else:\n        print('0 1')\n",
+        "solution_code": "def two_sum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        diff = target - num\n        if diff in seen:\n            return [seen[diff], i]\n        seen[num] = i\n    return []",
+    },
+    {
+        "title": "Valid Parentheses Stack",
+        "subject_name": "Data Structures & Algorithms",
+        "difficulty": "Easy",
+        "language": "python",
+        "statement": "Given a string containing '(', ')', '{', '}', '[' and ']', print `true` if brackets are properly balanced and nested, otherwise `false`.",
+        "input_format": "()[]{}",
+        "output_format": "true",
+        "sample_input": "()[]{}",
+        "sample_output": "true",
+        "test_cases": [
+            {"input": "()[]{}", "expected_output": "true"},
+            {"input": "(]", "expected_output": "false"},
+            {"input": "{[()]}", "expected_output": "true"},
+        ],
+        "starter_code": "import sys\n\ndef is_valid(s):\n    stack = []\n    mapping = {')': '(', '}': '{', ']': '['}\n    for ch in s:\n        if ch in mapping:\n            if not stack or stack.pop() != mapping[ch]:\n                return False\n        elif ch in mapping.values():\n            stack.append(ch)\n    return len(stack) == 0\n\ns = sys.stdin.read().strip() or '()[]{}'\nprint('true' if is_valid(s) else 'false')\n",
+        "solution_code": "def is_valid(s):\n    stack = []\n    mapping = {')': '(', '}': '{', ']': '['}\n    for ch in s:\n        if ch in mapping:\n            if not stack or stack.pop() != mapping[ch]:\n                return False\n        else:\n            stack.append(ch)\n    return not stack",
+    },
+    {
+        "title": "Invert Binary Tree",
+        "subject_name": "Data Structures & Algorithms",
+        "difficulty": "Medium",
+        "language": "python",
+        "statement": "Given a level-order binary tree array `[4,2,7,1,3,6,9]`, invert left and right subtrees recursively and output the inverted level-order traversal.",
+        "input_format": "4 2 7 1 3 6 9",
+        "output_format": "4 7 2 9 6 3 1",
+        "sample_input": "4 2 7 1 3 6 9",
+        "sample_output": "4 7 2 9 6 3 1",
+        "test_cases": [
+            {"input": "4 2 7 1 3 6 9", "expected_output": "4 7 2 9 6 3 1"},
+        ],
+        "starter_code": "def invert_level_order(arr):\n    res = []\n    i, level_size = 0, 1\n    while i < len(arr):\n        res.extend(reversed(arr[i:i+level_size]))\n        i += level_size\n        level_size *= 2\n    return res\n\nimport sys\ndata = sys.stdin.read().strip().split()\narr = data if data else ['4','2','7','1','3','6','9']\nprint(' '.join(invert_level_order(arr)))\n",
+        "solution_code": "def invert_tree(root):\n    if not root:\n        return None\n    root.left, root.right = invert_tree(root.right), invert_tree(root.left)\n    return root",
+    },
+    {
+        "title": "SQL Top Performers Query",
+        "subject_name": "Database Management Systems",
+        "difficulty": "Medium",
+        "language": "sql",
+        "statement": "Using the preloaded `students` table (id, name, major, gpa), write a SQL query to return CS students with GPA >= 3.5 ordered by GPA descending.",
+        "input_format": "Preloaded tables: students, courses, enrollments",
+        "output_format": "Maya | CS | 3.9",
+        "sample_input": "",
+        "sample_output": "Maya | CS | 3.9",
+        "test_cases": [],
+        "starter_code": "SELECT name, major, gpa\nFROM students\nWHERE major = 'CS' AND gpa >= 3.5\nORDER BY gpa DESC;",
+        "solution_code": "SELECT name, major, gpa FROM students WHERE major = 'CS' AND gpa >= 3.5 ORDER BY gpa DESC;",
+    },
+    {
+        "title": "Fibonacci in JavaScript",
+        "subject_name": "Data Structures & Algorithms",
+        "difficulty": "Easy",
+        "language": "javascript",
+        "statement": "Print the N-th Fibonacci number (0-indexed: F(0)=0, F(1)=1) using O(1) extra space.",
+        "input_format": "7",
+        "output_format": "13",
+        "sample_input": "7",
+        "sample_output": "13",
+        "test_cases": [{"input": "7", "expected_output": "13"}],
+        "starter_code": "const fs = require('fs');\nconst n = parseInt(fs.readFileSync(0, 'utf8').trim() || '7', 10);\nlet a = 0, b = 1;\nfor (let i = 0; i < n; i++) { [a, b] = [b, a + b]; }\nconsole.log(a);\n",
+        "solution_code": "function fib(n){ let a=0,b=1; for(let i=0;i<n;i++) [a,b]=[b,a+b]; return a; }",
+    },
+]
