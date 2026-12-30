@@ -7,9 +7,12 @@ from app.core.config import settings
 logger = logging.getLogger("database")
 
 _db_url = settings.DATABASE_URL
-# Render & Heroku sometimes supply postgres:// which SQLAlchemy 2.0 requires as postgresql://
+# SQLAlchemy 2.1+ defaults `postgresql://` to psycopg v3 (`psycopg`), while Render supplies `postgres://`
+# or `postgresql://` and we ship `psycopg2-binary`. Pin the explicit psycopg2 driver unless one is set.
 if _db_url.startswith("postgres://"):
-    _db_url = "postgresql://" + _db_url[len("postgres://") :]
+    _db_url = "postgresql+psycopg2://" + _db_url[len("postgres://") :]
+elif _db_url.startswith("postgresql://"):
+    _db_url = "postgresql+psycopg2://" + _db_url[len("postgresql://") :]
 
 connect_args = {"check_same_thread": False} if _db_url.startswith("sqlite") else {}
 
